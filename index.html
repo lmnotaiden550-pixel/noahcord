@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NoahCord :)</title>
+  <meta name="viewport" content="width=device-widtQh, initial-scale=1.0" />
+  <title>NoahCord :) </title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,8 +23,8 @@
       <!-- Brand Header -->
       <div class="flex flex-col items-center text-center mb-6">
         <div class="w-12 h-12 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-white mb-3 shadow-lg">
-          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M5.164 0L.16 18.928L18.836 24L23.84 5.072L5.164 0ZM14.023 15.208L8.792 13.785L10.215 8.554L15.446 9.977L14.023 15.208Z" />
+          <svg class="w-6 h-6 text-white -rotate-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M4 4h16v16H4V4zm6 6v4h4v-4h-4z" />
           </svg>
         </div>
         <h1 id="form-title" class="text-2xl font-extrabold text-white tracking-tight">Welcome back</h1>
@@ -103,8 +103,8 @@
         <!-- Brand Logo -->
         <div class="flex items-center gap-3 px-2">
           <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-white">
-            <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M5.164 0L.16 18.928L18.836 24L23.84 5.072L5.164 0ZM14.023 15.208L8.792 13.785L10.215 8.554L15.446 9.977L14.023 15.208Z" />
+            <svg class="w-5 h-5 text-white -rotate-12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4 4h16v16H4V4zm6 6v4h4v-4h-4z" />
             </svg>
           </div>
           <span class="text-lg font-extrabold tracking-tight text-white">ROBLOX</span>
@@ -771,6 +771,79 @@
           </form>
         </section>
 
+        <!-- Port Tool from Roblox.com Section -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="text-lg font-semibold text-white">Port Tool from Roblox.com</h2>
+              <p class="text-xs text-slate-400 mt-0.5">Import any gear or tool URL/Asset ID from roblox.com directly into the Baseplate game</p>
+            </div>
+            <span id="ported-tools-count-badge" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 w-fit">
+              0 Tools Ported
+            </span>
+          </div>
+
+          <div id="tool-port-feedback" class="hidden p-3 rounded-xl text-xs font-medium border"></div>
+
+          <form onsubmit="handlePortRobloxTool(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+            <div class="sm:col-span-2">
+              <label for="roblox-tool-url" class="block text-xs font-medium text-slate-300 mb-1.5">
+                Roblox.com Tool URL or Asset ID
+              </label>
+              <input
+                type="text"
+                id="roblox-tool-url"
+                required
+                placeholder="https://www.roblox.com/catalog/125013769/Linked-Sword"
+                class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div>
+              <label for="roblox-tool-name" class="block text-xs font-medium text-slate-300 mb-1.5">
+                Tool Name (Optional)
+              </label>
+              <input
+                type="text"
+                id="roblox-tool-name"
+                placeholder="Auto-detected from URL"
+                class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div>
+              <label for="roblox-tool-type" class="block text-xs font-medium text-slate-300 mb-1.5">
+                Tool Behavior
+              </label>
+              <select
+                id="roblox-tool-type"
+                class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option value="auto">Auto-Detect from URL/Name</option>
+                <option value="sword">Classic Sword (Lunge &amp; Slash)</option>
+                <option value="rocket">Rocket Launcher (Blast)</option>
+                <option value="slingshot">Slingshot (Pellet Shot)</option>
+                <option value="trowel">Trowel (Build Brick Wall)</option>
+                <option value="gravity">Gravity Coil (High Jump)</option>
+                <option value="speed">Speed Coil (Super Speed)</option>
+                <option value="paintball">Paintball Gun (Color Shot)</option>
+                <option value="custom">Custom Gear</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-4">
+              <button
+                type="submit"
+                class="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+              >
+                Port Tool In-Game
+              </button>
+            </div>
+          </form>
+
+          <div id="ported-tools-admin-list" class="space-y-2 pt-2"></div>
+        </section>
+
         <!-- Registered Accounts Table -->
         <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
           <div class="flex items-center justify-between">
@@ -852,6 +925,9 @@
         </button>
       </form>
     </div>
+
+    <!-- Bottom-Center In-Game Roblox Tool Hotbar -->
+    <div id="game-tool-hotbar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3 py-2 bg-slate-900/85 border border-slate-700/70 rounded-2xl backdrop-blur-md shadow-xl"></div>
 
     <!-- Server Disconnected / Shutdown Modal Overlay -->
     <div id="game-disconnect-overlay" class="hidden fixed inset-0 z-30 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
@@ -970,11 +1046,17 @@
     const GLOBAL_ANNOUNCEMENT_KEY = 'auth_portal_global_announcement';
     const GAME_SERVERS_KEY = 'auth_portal_baseplate_servers';
     const GAME_CHAT_KEY = 'auth_portal_baseplate_chat';
+    const PORTED_TOOLS_KEY = 'auth_portal_ported_tools';
 
     let authMode = 'login';
     let currentUser = null;
     let activeBaseplateServerId = null;
     let renderedChatIds = new Set();
+    let equippedToolIndex = -1;
+    let equippedToolMesh = null;
+    let bpProjectiles = [];
+    let bpBuiltBricks = [];
+    let bpToolSwingTimer = 0;
 
     // Storage Helpers
     function getUsers() {
@@ -1084,10 +1166,106 @@
       return Boolean(username && username.toLowerCase() === 'roblox');
     }
 
-    const ADMIN_ROBLOX_ICON_SVG = `<svg class="w-4 h-4 text-white inline-block shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-label="Administrator Badge" title="Administrator"><path d="M5.164 0L.16 18.928L18.836 24L23.84 5.072L5.164 0ZM14.023 15.208L8.792 13.785L10.215 8.554L15.446 9.977L14.023 15.208Z" /></svg>`;
+    const ADMIN_ROBLOX_ICON_SVG = `<svg class="w-4 h-4 text-white inline-block shrink-0 -rotate-12" viewBox="0 0 24 24" fill="currentColor" aria-label="Administrator Badge" title="Administrator"><path d="M4 4h16v16H4V4zm6 6v4h4v-4h-4z" /></svg>`;
 
     function hasRobloxAdminBadge(username) {
       return isUserAdmin(username);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderUserBadgesHtml(username) {
+      if (!username) return '';
+      const badges = getBadges();
+      const userBadges = Array.isArray(badges[username]) ? badges[username] : [];
+      let html = '';
+
+      if (hasRobloxAdminBadge(username)) {
+        html += ADMIN_ROBLOX_ICON_SVG;
+      }
+
+      userBadges.forEach((b) => {
+        if (b && b.iconUrl) {
+          const safeName = escapeHtml(b.name || 'Badge');
+          html += `<img src="${b.iconUrl}" alt="${safeName}" title="${safeName}" class="w-4 h-4 rounded object-contain inline-block shrink-0" />`;
+        }
+      });
+
+      return html;
+    }
+
+    function getPortedTools() {
+      try {
+        const raw = localStorage.getItem(PORTED_TOOLS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePortedTools(tools) {
+      try {
+        localStorage.setItem(PORTED_TOOLS_KEY, JSON.stringify(tools));
+      } catch (e) {}
+    }
+
+    function parseRobloxToolUrl(rawInput, customName, selectedType) {
+      const input = String(rawInput || '').trim();
+      let assetId = '';
+      let slugName = '';
+
+      const idMatch = input.match(/(?:catalog|library|item|game-pass|bundles|asset\/\?id=)\/(\d+)(?:\/([^/?#]+))?/i) || input.match(/(\d{4,})/);
+      if (idMatch) {
+        assetId = idMatch[1];
+        if (idMatch[2]) {
+          slugName = decodeURIComponent(idMatch[2]).replace(/[-_]+/g, ' ').trim();
+        }
+      }
+
+      const finalName = (customName || slugName || (assetId ? `Roblox Tool #${assetId}` : 'Roblox Gear')).trim();
+      const combined = `${input} ${finalName}`.toLowerCase();
+
+      let detectedType = selectedType;
+      if (!detectedType || detectedType === 'auto') {
+        if (combined.includes('sword') || combined.includes('blade') || combined.includes('katana') || combined.includes('illumina') || combined.includes('darkheart') || combined.includes('venon') || combined.includes('firebrand')) {
+          detectedType = 'sword';
+        } else if (combined.includes('rocket') || combined.includes('launcher') || combined.includes('bazooka')) {
+          detectedType = 'rocket';
+        } else if (combined.includes('sling') || combined.includes('bow')) {
+          detectedType = 'slingshot';
+        } else if (combined.includes('trowel') || combined.includes('wall') || combined.includes('build')) {
+          detectedType = 'trowel';
+        } else if (combined.includes('gravity') || combined.includes('jump')) {
+          detectedType = 'gravity';
+        } else if (combined.includes('speed') || combined.includes('coil') || combined.includes('cola') || combined.includes('bloxy')) {
+          detectedType = 'speed';
+        } else if (combined.includes('paint') || combined.includes('gun') || combined.includes('laser') || combined.includes('blaster')) {
+          detectedType = 'paintball';
+        } else {
+          detectedType = 'custom';
+        }
+      }
+
+      const sourceUrl = input.startsWith('http')
+        ? input
+        : assetId
+        ? `https://www.roblox.com/catalog/${assetId}`
+        : 'https://www.roblox.com/catalog';
+
+      return {
+        id: `tool-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        assetId: assetId || 'Custom',
+        name: finalName,
+        type: detectedType,
+        sourceUrl
+      };
     }
 
     function escapeHtml(str) {
@@ -1830,6 +2008,55 @@
         }
       }
 
+      // Render Ported Roblox.com Tools List
+      const portedTools = getPortedTools();
+      const toolsCountBadge = document.getElementById('ported-tools-count-badge');
+      const toolsAdminList = document.getElementById('ported-tools-admin-list');
+      if (toolsCountBadge) {
+        toolsCountBadge.textContent = `${portedTools.length} ${portedTools.length === 1 ? 'Tool' : 'Tools'} Ported`;
+      }
+      if (toolsAdminList) {
+        if (!portedTools.length) {
+          toolsAdminList.innerHTML = `<p class="text-xs text-slate-500">No Roblox.com tools ported yet. Paste a tool link above to port it into Baseplate.</p>`;
+        } else {
+          const typeLabels = {
+            sword: 'Sword',
+            rocket: 'Rocket Launcher',
+            slingshot: 'Slingshot',
+            trowel: 'Trowel',
+            gravity: 'Gravity Coil',
+            speed: 'Speed Coil',
+            paintball: 'Paintball Gun',
+            custom: 'Custom Gear'
+          };
+          toolsAdminList.innerHTML = portedTools
+            .map(
+              (t, idx) => `
+              <div class="flex items-center justify-between gap-3 bg-slate-950/70 border border-slate-800 rounded-xl px-3.5 py-2.5">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold text-white truncate">${escapeHtml(t.name)}</span>
+                    <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/20">
+                      ${escapeHtml(typeLabels[t.type] || 'Gear')}
+                    </span>
+                    <span class="text-[10px] font-mono text-slate-400">ID: ${escapeHtml(t.assetId)}</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(t.sourceUrl)}</p>
+                </div>
+                <button
+                  type="button"
+                  onclick="removePortedTool(${idx})"
+                  class="text-xs text-red-400 hover:text-red-300 cursor-pointer shrink-0"
+                >
+                  Remove
+                </button>
+              </div>
+            `
+            )
+            .join('');
+        }
+      }
+
       // Render Assigned Badges List
       const badgesListEl = document.getElementById('assigned-badges-list');
       const badges = getBadges();
@@ -2241,6 +2468,48 @@
       }
     }
 
+    function handlePortRobloxTool(event) {
+      event.preventDefault();
+      if (!isUserAdmin(currentUser)) return;
+      const urlInput = document.getElementById('roblox-tool-url');
+      const nameInput = document.getElementById('roblox-tool-name');
+      const typeSelect = document.getElementById('roblox-tool-type');
+      const feedback = document.getElementById('tool-port-feedback');
+
+      const rawUrl = (urlInput?.value || '').trim();
+      if (!rawUrl) return;
+
+      const parsedTool = parseRobloxToolUrl(
+        rawUrl,
+        nameInput?.value || '',
+        typeSelect?.value || 'auto'
+      );
+
+      const tools = getPortedTools();
+      tools.push(parsedTool);
+      savePortedTools(tools);
+
+      if (urlInput) urlInput.value = '';
+      if (nameInput) nameInput.value = '';
+      if (typeSelect) typeSelect.value = 'auto';
+
+      if (feedback) {
+        feedback.textContent = `Ported "${parsedTool.name}" (Asset ID: ${parsedTool.assetId}) into Baseplate!`;
+        feedback.className = 'p-3 rounded-xl text-xs font-medium border bg-emerald-950/60 border-emerald-800 text-emerald-300';
+        feedback.classList.remove('hidden');
+      }
+
+      refreshAdminPanelData();
+    }
+
+    function removePortedTool(index) {
+      if (!isUserAdmin(currentUser)) return;
+      const tools = getPortedTools();
+      tools.splice(index, 1);
+      savePortedTools(tools);
+      refreshAdminPanelData();
+    }
+
     // 3D Baseplate Game Engine
     let bpScene = null;
     let bpCamera = null;
@@ -2382,6 +2651,76 @@
       label.scale.set(5, 1, 1);
       group.add(label);
 
+      // Draw actual badge icons cleanly after the player's name on the overhead tag
+      const badges = getBadges();
+      const userBadges = Array.isArray(badges[username]) ? badges[username] : [];
+      const hasAdminBadge = isUserAdmin(username);
+
+      const redrawOverheadTag = (loadedImgs = []) => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(16, 12, 288, 40, 12);
+        } else {
+          ctx.rect(16, 12, 288, 40);
+        }
+        ctx.fill();
+
+        ctx.font = 'bold 21px Inter, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.textBaseline = 'middle';
+
+        const iconSize = 18;
+        const iconGap = 5;
+        const totalBadgeCount = (hasAdminBadge ? 1 : 0) + loadedImgs.length;
+        const badgesTotalWidth = totalBadgeCount > 0 ? totalBadgeCount * iconSize + (totalBadgeCount - 1) * iconGap + 8 : 0;
+        const textWidth = ctx.measureText(username).width;
+        const totalContentWidth = textWidth + badgesTotalWidth;
+        const startX = (canvas.width - totalContentWidth) / 2;
+
+        ctx.textAlign = 'left';
+        ctx.fillText(username, startX, 33);
+
+        let iconX = startX + textWidth + 8;
+        if (hasAdminBadge) {
+          ctx.save();
+          ctx.translate(iconX + iconSize / 2, 32);
+          ctx.rotate((15 * Math.PI) / 180);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(-7, -7, 14, 14);
+          ctx.clearRect(-2.5, -2.5, 5, 5);
+          ctx.restore();
+          iconX += iconSize + iconGap;
+        }
+
+        loadedImgs.forEach((img) => {
+          ctx.drawImage(img, iconX, 32 - iconSize / 2, iconSize, iconSize);
+          iconX += iconSize + iconGap;
+        });
+
+        spriteTex.needsUpdate = true;
+      };
+
+      if (userBadges.length > 0) {
+        Promise.all(
+          userBadges.map(
+            (b) =>
+              new Promise((resolve) => {
+                if (!b || !b.iconUrl) return resolve(null);
+                const img = new Image();
+                img.onload = () => resolve(img);
+                img.onerror = () => resolve(null);
+                img.src = b.iconUrl;
+              })
+          )
+        ).then((imgs) => {
+          redrawOverheadTag(imgs.filter(Boolean));
+        });
+      } else {
+        redrawOverheadTag([]);
+      }
+
       group.userData = { leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot };
       return group;
     }
@@ -2405,6 +2744,11 @@
       bpKeys = {};
       bpVelY = 0;
       bpOnGround = true;
+      equippedToolIndex = -1;
+      equippedToolMesh = null;
+      bpProjectiles = [];
+      bpBuiltBricks = [];
+      bpToolSwingTimer = 0;
 
       // Setup Three.js Scene
       bpScene = new THREE.Scene();
@@ -2474,11 +2818,23 @@
       bpRenderer.domElement.addEventListener('mousedown', onBaseplateMouseDown);
       window.addEventListener('mousemove', onBaseplateMouseMove);
       window.addEventListener('mouseup', onBaseplateMouseUp);
+      window.addEventListener('beforeunload', handleBaseplateTabClose);
+      window.addEventListener('pagehide', handleBaseplateTabClose);
       bpRenderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 
+      renderGameToolHotbar();
       syncBaseplatePlayers();
       bpSyncInterval = setInterval(syncBaseplatePlayers, 250);
       animateBaseplateLoop();
+    }
+
+    function handleBaseplateTabClose() {
+      if (!activeBaseplateServerId || !currentUser) return;
+      const servers = getGameServers();
+      if (servers[activeBaseplateServerId]?.players?.[currentUser]) {
+        delete servers[activeBaseplateServerId].players[currentUser];
+        saveGameServers(servers);
+      }
     }
 
     function onBaseplateResize() {
@@ -2497,9 +2853,21 @@
         if (chatInput) chatInput.focus();
         return;
       }
+
+      if (e.key >= '1' && e.key <= '9') {
+        const slotIdx = Number(e.key) - 1;
+        const tools = getPortedTools();
+        if (slotIdx < tools.length) {
+          toggleEquipGameTool(slotIdx);
+          return;
+        }
+      }
+
       bpKeys[e.code] = true;
       if (e.code === 'Space' && bpOnGround) {
-        bpVelY = 0.36;
+        const tools = getPortedTools();
+        const activeTool = equippedToolIndex >= 0 ? tools[equippedToolIndex] : null;
+        bpVelY = activeTool && activeTool.type === 'gravity' ? 0.62 : 0.36;
         bpOnGround = false;
       }
     }
@@ -2509,6 +2877,9 @@
     }
 
     function onBaseplateMouseDown(e) {
+      if (e.button === 0 && equippedToolIndex >= 0) {
+        activateEquippedGameTool();
+      }
       if (e.button === 2 || e.button === 0) {
         bpIsDragging = true;
         bpLastMouse = { x: e.clientX, y: e.clientY };
@@ -2526,6 +2897,218 @@
 
     function onBaseplateMouseUp() {
       bpIsDragging = false;
+    }
+
+    function create3DToolModel(tool) {
+      const group = new THREE.Group();
+      const type = tool?.type || 'custom';
+
+      if (type === 'sword') {
+        const handle = new THREE.Mesh(
+          new THREE.BoxGeometry(0.22, 0.22, 0.8),
+          new THREE.MeshLambertMaterial({ color: 0x1e293b })
+        );
+        const guard = new THREE.Mesh(
+          new THREE.BoxGeometry(0.7, 0.25, 0.16),
+          new THREE.MeshLambertMaterial({ color: 0xfacc15 })
+        );
+        guard.position.z = 0.42;
+        const blade = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.32, 2.8),
+          new THREE.MeshLambertMaterial({ color: 0xe2e8f0 })
+        );
+        blade.position.z = 1.85;
+        group.add(handle, guard, blade);
+      } else if (type === 'rocket') {
+        const tube = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.32, 0.32, 3.2, 12),
+          new THREE.MeshLambertMaterial({ color: 0x334155 })
+        );
+        tube.rotation.x = Math.PI / 2;
+        tube.position.z = 0.9;
+        const tip = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.38, 0.34, 0.4, 12),
+          new THREE.MeshLambertMaterial({ color: 0xef4444 })
+        );
+        tip.rotation.x = Math.PI / 2;
+        tip.position.z = 2.5;
+        group.add(tube, tip);
+      } else if (type === 'slingshot') {
+        const stem = new THREE.Mesh(
+          new THREE.BoxGeometry(0.18, 0.8, 0.18),
+          new THREE.MeshLambertMaterial({ color: 0x92400e })
+        );
+        stem.position.set(0, 0.3, 0.3);
+        const forkL = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.7, 0.14),
+          new THREE.MeshLambertMaterial({ color: 0xb45309 })
+        );
+        forkL.position.set(-0.26, 0.85, 0.3);
+        forkL.rotation.z = 0.25;
+        const forkR = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.7, 0.14),
+          new THREE.MeshLambertMaterial({ color: 0xb45309 })
+        );
+        forkR.position.set(0.26, 0.85, 0.3);
+        forkR.rotation.z = -0.25;
+        group.add(stem, forkL, forkR);
+      } else if (type === 'trowel') {
+        const handle = new THREE.Mesh(
+          new THREE.BoxGeometry(0.2, 0.2, 0.7),
+          new THREE.MeshLambertMaterial({ color: 0x78350f })
+        );
+        const scoop = new THREE.Mesh(
+          new THREE.BoxGeometry(0.65, 0.08, 0.9),
+          new THREE.MeshLambertMaterial({ color: 0x94a3b8 })
+        );
+        scoop.position.z = 0.75;
+        group.add(handle, scoop);
+      } else if (type === 'gravity' || type === 'speed') {
+        const coilColor = type === 'gravity' ? 0x3b82f6 : 0xef4444;
+        for (let i = 0; i < 4; i++) {
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.62, 0.09, 8, 20),
+            new THREE.MeshLambertMaterial({ color: coilColor })
+          );
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = -0.3 + i * 0.22;
+          group.add(ring);
+        }
+      } else if (type === 'paintball') {
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(0.26, 0.36, 1.5),
+          new THREE.MeshLambertMaterial({ color: 0x0ea5e9 })
+        );
+        body.position.z = 0.6;
+        const hopper = new THREE.Mesh(
+          new THREE.SphereGeometry(0.28, 10, 10),
+          new THREE.MeshLambertMaterial({ color: 0xf97316 })
+        );
+        hopper.position.set(0, 0.35, 0.5);
+        group.add(body, hopper);
+      } else {
+        const gearBox = new THREE.Mesh(
+          new THREE.BoxGeometry(0.55, 0.55, 1.1),
+          new THREE.MeshLambertMaterial({ color: 0x8b5cf6 })
+        );
+        gearBox.position.z = 0.5;
+        group.add(gearBox);
+      }
+
+      return group;
+    }
+
+    function renderGameToolHotbar() {
+      const hotbar = document.getElementById('game-tool-hotbar');
+      if (!hotbar) return;
+      const tools = getPortedTools();
+      if (!tools.length) {
+        hotbar.classList.add('hidden');
+        return;
+      }
+      hotbar.classList.remove('hidden');
+      hotbar.innerHTML = tools
+        .slice(0, 9)
+        .map((t, idx) => {
+          const active = idx === equippedToolIndex;
+          return `
+            <button
+              type="button"
+              onclick="toggleEquipGameTool(${idx})"
+              class="relative w-16 h-16 rounded-xl border ${
+                active
+                  ? 'bg-indigo-600/30 border-indigo-400 text-white shadow-lg shadow-indigo-500/20'
+                  : 'bg-slate-950/80 border-slate-700/80 text-slate-300 hover:border-slate-500'
+              } p-1.5 flex flex-col items-center justify-center text-center transition-all cursor-pointer"
+            >
+              <span class="absolute top-1 left-1.5 text-[10px] font-bold text-slate-400">${idx + 1}</span>
+              <span class="text-[11px] font-bold leading-tight line-clamp-2 mt-1">${escapeHtml(t.name)}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function toggleEquipGameTool(index) {
+      if (!bpLocalRig) return;
+      const tools = getPortedTools();
+      const { rightArmPivot } = bpLocalRig.userData;
+      if (!rightArmPivot) return;
+
+      if (equippedToolMesh) {
+        rightArmPivot.remove(equippedToolMesh);
+        equippedToolMesh = null;
+      }
+
+      if (equippedToolIndex === index || !tools[index]) {
+        equippedToolIndex = -1;
+        rightArmPivot.rotation.x = 0;
+        renderGameToolHotbar();
+        return;
+      }
+
+      equippedToolIndex = index;
+      const tool = tools[index];
+      equippedToolMesh = create3DToolModel(tool);
+      equippedToolMesh.position.set(0, -1.85, 0.2);
+      rightArmPivot.add(equippedToolMesh);
+      rightArmPivot.rotation.x = -Math.PI / 2.2;
+      renderGameToolHotbar();
+    }
+
+    function activateEquippedGameTool() {
+      if (!bpLocalRig || !bpScene || equippedToolIndex < 0) return;
+      const tools = getPortedTools();
+      const tool = tools[equippedToolIndex];
+      if (!tool) return;
+
+      bpToolSwingTimer = 14;
+      const dirX = Math.sin(bpLocalRig.rotation.y);
+      const dirZ = Math.cos(bpLocalRig.rotation.y);
+
+      if (tool.type === 'rocket' || tool.type === 'slingshot' || tool.type === 'paintball') {
+        const colors = [0xef4444, 0x3b82f6, 0x22c55e, 0xfacc15, 0xa855f7];
+        const color =
+          tool.type === 'rocket'
+            ? 0xef4444
+            : tool.type === 'slingshot'
+            ? 0xfacc15
+            : colors[Math.floor(Math.random() * colors.length)];
+        const radius = tool.type === 'rocket' ? 0.35 : 0.2;
+        const proj = new THREE.Mesh(
+          new THREE.SphereGeometry(radius, 10, 10),
+          new THREE.MeshBasicMaterial({ color })
+        );
+        proj.position.set(
+          bpLocalRig.position.x + dirX * 2.2,
+          bpLocalRig.position.y + 3.2,
+          bpLocalRig.position.z + dirZ * 2.2
+        );
+        bpScene.add(proj);
+        bpProjectiles.push({
+          mesh: proj,
+          vx: dirX * (tool.type === 'rocket' ? 1.1 : 1.4),
+          vy: tool.type === 'slingshot' ? 0.12 : 0,
+          vz: dirZ * (tool.type === 'rocket' ? 1.1 : 1.4),
+          gravity: tool.type === 'slingshot' ? 0.008 : 0,
+          life: 90
+        });
+      } else if (tool.type === 'trowel') {
+        const wall = new THREE.Mesh(
+          new THREE.BoxGeometry(6, 4, 1),
+          new THREE.MeshLambertMaterial({ color: 0xdc2626 })
+        );
+        wall.position.set(
+          bpLocalRig.position.x + dirX * 4,
+          2,
+          bpLocalRig.position.z + dirZ * 4
+        );
+        wall.rotation.y = bpLocalRig.rotation.y;
+        wall.castShadow = true;
+        wall.receiveShadow = true;
+        bpScene.add(wall);
+        bpBuiltBricks.push({ mesh: wall, life: 450 });
+      }
     }
 
     function syncBaseplatePlayers() {
@@ -2553,9 +3136,11 @@
 
       const now = Date.now();
       const activeNames = [];
+      let removedStale = false;
       Object.entries(players).forEach(([uname, state]) => {
-        if (now - (state.lastSeen || 0) > 10000) {
+        if (now - (state.lastSeen || 0) > 3000) {
           delete players[uname];
+          removedStale = true;
           if (bpRemoteRigs[uname]) {
             bpScene.remove(bpRemoteRigs[uname]);
             delete bpRemoteRigs[uname];
@@ -2574,8 +3159,17 @@
         }
       });
 
+      // Clean up any 3D rigs for players who left the server
+      Object.keys(bpRemoteRigs).forEach((uname) => {
+        if (!players[uname]) {
+          bpScene.remove(bpRemoteRigs[uname]);
+          delete bpRemoteRigs[uname];
+        }
+      });
+
       saveGameServers(servers);
       updateBaseplateLeaderboard(activeNames);
+      if (removedStale) refreshBaseplatePlayersBadge();
       syncSharedGameChat();
     }
 
@@ -2588,9 +3182,9 @@
       listEl.innerHTML = activeNames
         .map(
           (uname) => `
-          <div class="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-slate-800/60">
-            ${renderUserBadgesHtml(uname)}
+          <div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-slate-800/60">
             <span class="font-semibold text-white truncate">${escapeHtml(uname)}</span>
+            <span class="inline-flex items-center gap-1 shrink-0">${renderUserBadgesHtml(uname)}</span>
           </div>
         `
         )
@@ -2627,11 +3221,13 @@
 
       const len = Math.hypot(moveX, moveZ);
       const { leftArmPivot, rightArmPivot, leftLegPivot, rightLegPivot } = bpLocalRig.userData;
+      const tools = getPortedTools();
+      const activeTool = equippedToolIndex >= 0 ? tools[equippedToolIndex] : null;
 
       if (len > 0.001) {
         moveX /= len;
         moveZ /= len;
-        const speed = 0.24;
+        const speed = activeTool && activeTool.type === 'speed' ? 0.44 : 0.24;
         bpLocalRig.position.x = Math.max(-96, Math.min(96, bpLocalRig.position.x + moveX * speed));
         bpLocalRig.position.z = Math.max(-96, Math.min(96, bpLocalRig.position.z + moveZ * speed));
         bpLocalRig.rotation.y = Math.atan2(moveX, moveZ);
@@ -2639,35 +3235,104 @@
         bpWalkTime += 0.18;
         const swing = Math.sin(bpWalkTime) * 0.65;
         if (leftArmPivot) leftArmPivot.rotation.x = swing;
-        if (rightArmPivot) rightArmPivot.rotation.x = -swing;
+        if (rightArmPivot && equippedToolIndex < 0) rightArmPivot.rotation.x = -swing;
         if (leftLegPivot) leftLegPivot.rotation.x = -swing;
         if (rightLegPivot) rightLegPivot.rotation.x = swing;
       } else {
         if (leftArmPivot) leftArmPivot.rotation.x *= 0.8;
-        if (rightArmPivot) rightArmPivot.rotation.x *= 0.8;
+        if (rightArmPivot && equippedToolIndex < 0) rightArmPivot.rotation.x *= 0.8;
         if (leftLegPivot) leftLegPivot.rotation.x *= 0.8;
         if (rightLegPivot) rightLegPivot.rotation.x *= 0.8;
       }
 
-      // Gravity & Ground Collision
+      if (rightArmPivot && equippedToolIndex >= 0) {
+        if (bpToolSwingTimer > 0) {
+          bpToolSwingTimer--;
+          rightArmPivot.rotation.x = -Math.PI / 2.2 - Math.sin((14 - bpToolSwingTimer) * 0.45) * 0.85;
+        } else {
+          rightArmPivot.rotation.x = -Math.PI / 2.2;
+        }
+      }
+
+      // Update Tool Projectiles & Trowel Walls
+      for (let i = bpProjectiles.length - 1; i >= 0; i--) {
+        const p = bpProjectiles[i];
+        p.mesh.position.x += p.vx;
+        p.mesh.position.y += p.vy;
+        p.mesh.position.z += p.vz;
+        p.vy -= p.gravity;
+        p.life--;
+        if (p.life <= 0 || p.mesh.position.y <= 0.1) {
+          bpScene.remove(p.mesh);
+          bpProjectiles.splice(i, 1);
+        }
+      }
+      for (let i = bpBuiltBricks.length - 1; i >= 0; i--) {
+        bpBuiltBricks[i].life--;
+        if (bpBuiltBricks[i].life <= 0) {
+          bpScene.remove(bpBuiltBricks[i].mesh);
+          bpBuiltBricks.splice(i, 1);
+        }
+      }
+
+      // Gravity & Jumping
+      bpVelY -= 0.018;
       bpLocalRig.position.y += bpVelY;
-      if (bpLocalRig.position.y > 0) {
-        bpVelY -= 0.018;
-        bpOnGround = false;
-      } else {
-        bpLocalRig.position.y = 0;
+      if (bpLocalRig.position.y <= 0.3) {
+        bpLocalRig.position.y = 0.3;
         bpVelY = 0;
         bpOnGround = true;
       }
 
-      // Third-Person Camera Orbit
-      const targetPos = new THREE.Vector3(bpLocalRig.position.x, bpLocalRig.position.y + 3.5, bpLocalRig.position.z);
-      bpCamera.position.x = targetPos.x + Math.sin(bpCamYaw) * Math.cos(bpCamPitch) * bpCamDist;
-      bpCamera.position.y = targetPos.y + Math.sin(bpCamPitch) * bpCamDist;
-      bpCamera.position.z = targetPos.z + Math.cos(bpCamYaw) * Math.cos(bpCamPitch) * bpCamDist;
+      // Third-person Orbit Camera
+      const targetPos = new THREE.Vector3(
+        bpLocalRig.position.x,
+        bpLocalRig.position.y + 3.4,
+        bpLocalRig.position.z
+      );
+      bpCamera.position.set(
+        targetPos.x + Math.sin(bpCamYaw) * Math.cos(bpCamPitch) * bpCamDist,
+        targetPos.y + Math.sin(bpCamPitch) * bpCamDist,
+        targetPos.z + Math.cos(bpCamYaw) * Math.cos(bpCamPitch) * bpCamDist
+      );
       bpCamera.lookAt(targetPos);
 
       bpRenderer.render(bpScene, bpCamera);
+    }
+
+    function getSharedGameChat() {
+      try {
+        const raw = localStorage.getItem(GAME_CHAT_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveSharedGameChat(messages) {
+      try {
+        localStorage.setItem(GAME_CHAT_KEY, JSON.stringify(messages.slice(-50)));
+      } catch (e) {}
+    }
+
+    function appendGameChatLine(sender, text) {
+      const box = document.getElementById('game-chat-messages');
+      if (!box) return;
+      const line = document.createElement('div');
+      const isRobloxAccount = sender && sender.toLowerCase() === 'roblox';
+      line.className = isRobloxAccount ? 'text-yellow-400 break-words' : 'text-slate-100 break-words';
+      line.innerHTML = `<span class="font-bold">[${escapeHtml(sender)}]:</span> <span>${escapeHtml(text)}</span>`;
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function syncSharedGameChat() {
+      const messages = getSharedGameChat();
+      messages.forEach((msg) => {
+        if (!msg || !msg.id || renderedChatIds.has(msg.id)) return;
+        renderedChatIds.add(msg.id);
+        appendGameChatLine(msg.sender, msg.text);
+      });
     }
 
     function handleGameChatSubmit(event) {
@@ -2677,68 +3342,32 @@
       const text = (input?.value || '').trim();
       if (!text) return;
 
-      input.value = '';
-      input.blur();
-
-      const msgObj = {
+      const messages = getSharedGameChat();
+      const entry = {
         id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
         sender: currentUser,
-        text,
-        ts: Date.now()
+        text
       };
+      messages.push(entry);
+      saveSharedGameChat(messages);
+      renderedChatIds.add(entry.id);
+      appendGameChatLine(entry.sender, entry.text);
 
-      try {
-        const raw = localStorage.getItem(GAME_CHAT_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        list.push(msgObj);
-        localStorage.setItem(GAME_CHAT_KEY, JSON.stringify(list.slice(-40)));
-      } catch (e) {}
-
-      renderedChatIds.add(msgObj.id);
-      receiveGameChatMessage(msgObj.sender, msgObj.text);
-    }
-
-    function syncSharedGameChat() {
-      try {
-        const raw = localStorage.getItem(GAME_CHAT_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        const now = Date.now();
-        list.forEach((msg) => {
-          if (msg && msg.id && !renderedChatIds.has(msg.id) && now - (msg.ts || 0) < 60000) {
-            renderedChatIds.add(msg.id);
-            receiveGameChatMessage(msg.sender, msg.text);
-          }
-        });
-      } catch (e) {}
-    }
-
-    function receiveGameChatMessage(sender, text) {
-      const box = document.getElementById('game-chat-messages');
-      if (!box) return;
-
-      const isRobloxAccount = sender === 'ROBLOX';
-      const row = document.createElement('div');
-      row.className = 'leading-snug break-words';
-
-      const nameSpan = document.createElement('span');
-      nameSpan.className = 'font-bold text-white';
-      nameSpan.textContent = `[${sender}]: `;
-
-      const msgSpan = document.createElement('span');
-      msgSpan.className = isRobloxAccount ? 'text-yellow-400 font-medium' : 'text-slate-200';
-      msgSpan.textContent = text;
-
-      row.appendChild(nameSpan);
-      row.appendChild(msgSpan);
-      box.appendChild(row);
-      box.scrollTop = box.scrollHeight;
+      if (input) {
+        input.value = '';
+        input.blur();
+      }
     }
 
     function triggerInGameLostConnection(reason) {
       const overlay = document.getElementById('game-disconnect-overlay');
       const reasonEl = document.getElementById('game-disconnect-reason');
-      if (reasonEl && reason) reasonEl.textContent = reason;
+      if (reasonEl) reasonEl.textContent = reason;
       if (overlay) overlay.classList.remove('hidden');
+      if (bpSyncInterval) {
+        clearInterval(bpSyncInterval);
+        bpSyncInterval = null;
+      }
     }
 
     function leaveBaseplateGame(silent = false) {
@@ -2759,12 +3388,16 @@
         }
       }
       activeBaseplateServerId = null;
+      equippedToolIndex = -1;
+      equippedToolMesh = null;
 
       window.removeEventListener('resize', onBaseplateResize);
       window.removeEventListener('keydown', onBaseplateKeyDown);
       window.removeEventListener('keyup', onBaseplateKeyUp);
       window.removeEventListener('mousemove', onBaseplateMouseMove);
       window.removeEventListener('mouseup', onBaseplateMouseUp);
+      window.removeEventListener('beforeunload', handleBaseplateTabClose);
+      window.removeEventListener('pagehide', handleBaseplateTabClose);
 
       const overlay = document.getElementById('baseplate-game-overlay');
       if (overlay) overlay.classList.add('hidden');
@@ -2791,6 +3424,12 @@
       if (event.key === GLOBAL_ANNOUNCEMENT_KEY) {
         renderGlobalAnnouncement();
         if (isUserAdmin(currentUser)) refreshAdminPanelData();
+      }
+      if (event.key === GAME_SERVERS_KEY) {
+        refreshBaseplatePlayersBadge();
+        if (activeBaseplateServerId) {
+          syncBaseplatePlayers();
+        }
       }
     });
   </script>
