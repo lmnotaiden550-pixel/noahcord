@@ -774,6 +774,47 @@
     </div>
   </div>
 
+  <!-- Account Ban / Termination Notice Screen -->
+  <div id="moderation-screen-overlay" class="hidden fixed inset-0 z-50 bg-slate-950 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center shadow-2xl space-y-5">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+        </svg>
+      </div>
+
+      <div class="space-y-1.5">
+        <p id="mod-screen-heading" class="text-xs font-medium text-red-400 tracking-wide">Account Deleted</p>
+        <p id="mod-screen-subtext" class="text-xs text-slate-400 leading-relaxed">
+          Our content monitors have determined that your behavior on ROBLOX has been in violation of our Terms of Service.
+        </p>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-left space-y-2 text-xs">
+        <div class="flex justify-between gap-2">
+          <span class="text-slate-400">Reviewed:</span>
+          <span id="mod-screen-reviewed" class="text-slate-200 font-medium">—</span>
+        </div>
+        <div id="mod-screen-expires-row" class="hidden flex justify-between gap-2">
+          <span class="text-slate-400">Reactivates:</span>
+          <span id="mod-screen-expires" class="text-slate-200 font-medium">—</span>
+        </div>
+        <div class="pt-2 border-t border-slate-800">
+          <span class="text-slate-400 block mb-1">Moderator Note:</span>
+          <p id="mod-screen-reason" class="text-slate-200 font-medium break-words">—</p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="handleLogoutFromModerationScreen()"
+        class="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl border border-slate-700 transition-all cursor-pointer"
+      >
+        Log Out
+      </button>
+    </div>
+  </div>
+
   <script>
     // Storage Keys
     const USERS_KEY = 'auth_portal_users';
@@ -1076,15 +1117,13 @@
         const mod = modRecords[matchedKey];
         if (mod) {
           if (mod.type === 'terminate') {
-            showAuthFeedback(`Account Terminated: ${mod.reason || 'Violation of Terms of Service.'}`);
+            showModerationScreen(matchedKey, mod);
             return;
           }
           if (mod.type === 'ban') {
             const untilDate = new Date(mod.until);
             if (Date.now() < untilDate.getTime()) {
-              showAuthFeedback(
-                `Account Banned until ${untilDate.toLocaleString()}: ${mod.reason || 'Violation of rules.'}`
-              );
+              showModerationScreen(matchedKey, mod);
               return;
             } else {
               delete modRecords[matchedKey];
@@ -1095,6 +1134,53 @@
       }
 
       completeLogin(matchedKey);
+    }
+
+    function showModerationScreen(username, mod) {
+      currentUser = username;
+      leaveBaseplateGame(true);
+
+      const authCard = document.getElementById('auth-card');
+      const dashboard = document.getElementById('dashboard-layout');
+      const modOverlay = document.getElementById('moderation-screen-overlay');
+      const headingEl = document.getElementById('mod-screen-heading');
+      const reviewedEl = document.getElementById('mod-screen-reviewed');
+      const expiresRow = document.getElementById('mod-screen-expires-row');
+      const expiresEl = document.getElementById('mod-screen-expires');
+      const reasonEl = document.getElementById('mod-screen-reason');
+
+      if (authCard) authCard.classList.add('hidden');
+      if (dashboard) dashboard.classList.add('hidden');
+      if (modOverlay) modOverlay.classList.remove('hidden');
+
+      const reviewedDate = mod.createdAt ? new Date(mod.createdAt) : new Date();
+      if (reviewedEl) reviewedEl.textContent = reviewedDate.toLocaleString();
+      if (reasonEl) reasonEl.textContent = mod.reason || 'Violation of Terms of Service.';
+
+      if (mod.type === 'ban' && mod.until) {
+        const remainingMs = Math.max(0, Number(mod.until) - Date.now());
+        const durationDays = mod.days
+          ? Number(mod.days)
+          : Math.max(1, Math.ceil(remainingMs / (24 * 3600 * 1000)));
+        if (headingEl) {
+          headingEl.textContent = `Banned for ${durationDays} ${durationDays === 1 ? 'Day' : 'Days'}`;
+          headingEl.className = 'text-xs font-medium text-amber-400 tracking-wide';
+        }
+        if (expiresRow) expiresRow.classList.remove('hidden');
+        if (expiresEl) expiresEl.textContent = new Date(mod.until).toLocaleString();
+      } else {
+        if (headingEl) {
+          headingEl.textContent = 'Account Deleted';
+          headingEl.className = 'text-xs font-medium text-red-400 tracking-wide';
+        }
+        if (expiresRow) expiresRow.classList.add('hidden');
+      }
+    }
+
+    function handleLogoutFromModerationScreen() {
+      const modOverlay = document.getElementById('moderation-screen-overlay');
+      if (modOverlay) modOverlay.classList.add('hidden');
+      handleLogout();
     }
 
     function completeLogin(username) {
@@ -1649,80 +1735,19 @@
 
     function liftModeration(username) {
       const records = getModerationRecords();
-      delete records[username];
+      const durationDays = Math.max(1, Math.ceil(durationHours / 24));
+      records[targetUser] = {
+        type: actionType,
+        reason: reason || (actionType === 'terminate' ? 'Account terminated by Administrator.' : 'Account banned by Administrator.'),
+        createdAt: Date.now(),
+        days: actionType === 'ban' ? durationDays : null,
+        until: actionType === 'ban' ? Date.now() + durationHours * 3600 * 1000 : null
+      };
       saveModerationRecords(records);
-      refreshAdminPanelData();
-    }
 
-    function updateResetPreviewId() {
-      const sel = document.getElementById('reset-target-user');
-      const preview = document.getElementById('reset-preview-id');
-      if (!sel || !preview) return;
-      const target = sel.value;
-      if (!target) {
-        preview.textContent = '—';
+      if (currentUser === targetUser) {
+        showModerationScreen(targetUser, records[targetUser]);
         return;
-      }
-      preview.textContent = String(ensureAccountId(target));
-    }
-
-    function handleResetUsernameToId(event) {
-      event.preventDefault();
-      const sel = document.getElementById('reset-target-user');
-      const feedback = document.getElementById('reset-username-feedback');
-      const oldUsername = sel?.value;
-      if (!oldUsername || oldUsername === 'ROBLOX') return;
-
-      const accId = ensureAccountId(oldUsername);
-      const newUsername = String(accId);
-      const users = getUsers();
-
-      if (users[newUsername] && newUsername !== oldUsername) {
-        if (feedback) {
-          feedback.textContent = `Uesrname "${newUsername}" is already in use.`;
-          feedback.className = 'p-3 rounded-xl text-xs font-medium border bg-red-950/60 border-red-800 text-red-300';
-          feedback.classList.remove('hidden');
-        }
-        return;
-      }
-
-      const pass = users[oldUsername];
-      delete users[oldUsername];
-      users[newUsername] = pass;
-      saveUsers(users);
-
-      const ids = getAccountIds();
-      delete ids[oldUsername];
-      ids[newUsername] = accId;
-      saveAccountIds(ids);
-
-      const joinDates = getJoinDates();
-      if (joinDates[oldUsername]) {
-        joinDates[newUsername] = joinDates[oldUsername];
-        delete joinDates[oldUsername];
-        saveJoinDates(joinDates);
-      }
-
-      const badges = getBadges();
-      if (badges[oldUsername]) {
-        badges[newUsername] = badges[oldUsername];
-        delete badges[oldUsername];
-        saveBadges(badges);
-      }
-
-      const modRecords = getModerationRecords();
-      if (modRecords[oldUsername]) {
-        modRecords[newUsername] = modRecords[oldUsername];
-        delete modRecords[oldUsername];
-        saveModerationRecords(modRecords);
-      }
-
-      if (currentUser === oldUsername) {
-        currentUser = newUsername;
-        const sidebarUsername = document.getElementById('sidebar-username');
-        const sidebarAvatar = document.getElementById('sidebar-avatar-initial');
-        if (sidebarUsername) sidebarUsername.textContent = newUsername;
-        if (sidebarAvatar) sidebarAvatar.textContent = newUsername.charAt(0).toUpperCase();
       }
 
       if (feedback) {
