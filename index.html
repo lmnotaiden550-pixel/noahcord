@@ -2682,11 +2682,11 @@
         ctx.textAlign = 'left';
         ctx.fillText(username, startX, 33);
 
-        let iconX = startX + textWidth + 8;
+        let iconX = startX + textWidth + 6;
         if (hasAdminBadge) {
           ctx.save();
           ctx.translate(iconX + iconSize / 2, 32);
-          ctx.rotate((15 * Math.PI) / 180);
+          ctx.rotate((-12 * Math.PI) / 180);
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(-7, -7, 14, 14);
           ctx.clearRect(-2.5, -2.5, 5, 5);
@@ -3182,7 +3182,7 @@
       listEl.innerHTML = activeNames
         .map(
           (uname) => `
-          <div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-slate-800/60">
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800/60">
             <span class="font-semibold text-white truncate">${escapeHtml(uname)}</span>
             <span class="inline-flex items-center gap-1 shrink-0">${renderUserBadgesHtml(uname)}</span>
           </div>
