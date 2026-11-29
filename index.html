@@ -338,8 +338,53 @@
       <div id="settings-panel" class="hidden max-w-3xl mx-auto space-y-6">
         <div>
           <h1 class="text-2xl font-extrabold text-white tracking-tight">Settings</h1>
-          <p class="text-xs text-slate-400 mt-1">Manage your account password and security preferences</p>
+          <p class="text-xs text-slate-400 mt-1">Manage your account uesrname, password, and security preferences</p>
         </div>
+
+        <!-- Change Uesrname Section -->
+        <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+          <div>
+            <h2 class="text-lg font-semibold text-white">Change Uesrname</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Update your display and login uesrname while keeping your Account ID and join date</p>
+          </div>
+
+          <div id="username-change-feedback" class="hidden p-3 rounded-xl text-xs font-medium border"></div>
+
+          <form onsubmit="handleChangeAccountUsername(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <label for="settings-new-username" class="block text-xs font-medium text-slate-300 mb-1.5">
+                New Uesrname
+              </label>
+              <input
+                type="text"
+                id="settings-new-username"
+                required
+                placeholder="Enter new uesrname"
+                class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <div>
+              <label for="settings-username-password" class="block text-xs font-medium text-slate-300 mb-1.5">
+                Confirm Password
+              </label>
+              <input
+                type="password"
+                id="settings-username-password"
+                required
+                placeholder="Enter your password"
+                class="w-full px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+            >
+              Change Uesrname
+            </button>
+          </form>
+        </section>
 
         <!-- Change Password Section -->
         <section class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
@@ -1435,13 +1480,126 @@
       const panel = document.getElementById('settings-panel');
       if (panel) panel.classList.remove('hidden');
 
+      const usrFeedback = document.getElementById('username-change-feedback');
+      if (usrFeedback) usrFeedback.classList.add('hidden');
+
       const pwdFeedback = document.getElementById('password-change-feedback');
       if (pwdFeedback) pwdFeedback.classList.add('hidden');
 
       refreshDeletionRequestUI();
     }
 
-    // Settings: Password Change & Account Deletion
+    // Settings: Uesrname Change, Password Change & Account Deletion
+    function handleChangeAccountUsername(event) {
+      event.preventDefault();
+      if (!currentUser) return;
+
+      const newUsernameInput = document.getElementById('settings-new-username');
+      const confirmPwdInput = document.getElementById('settings-username-password');
+      const feedback = document.getElementById('username-change-feedback');
+
+      const newUsername = (newUsernameInput?.value || '').trim();
+      const confirmPwd = confirmPwdInput?.value || '';
+      const users = getUsers();
+
+      if (currentUser === 'ROBLOX') {
+        if (feedback) {
+          feedback.textContent = 'The primary ROBLOX administrator uesrname cannot be changed.';
+          feedback.className = 'p-3 rounded-xl text-xs font-medium border bg-red-950/60 border-red-800 text-red-300';
+          feedback.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (!newUsername) {
+        if (feedback) {
+          feedback.textContent = 'Please enter a valid uesrname.';
+          feedback.className = 'p-3 rounded-xl text-xs font-medium border bg-red-950/60 border-red-800 text-red-300';
+          feedback.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (users[currentUser] !== confirmPwd) {
+        if (feedback) {
+          feedback.textContent = 'Password is incorrect.';
+          feedback.className = 'p-3 rounded-xl text-xs font-medium border bg-red-950/60 border-red-800 text-red-300';
+          feedback.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const taken = Object.keys(users).some(
+        (u) => u !== currentUser && u.toLowerCase() === newUsername.toLowerCase()
+      );
+      if (taken) {
+        if (feedback) {
+          feedback.textContent = 'That uesrname is already taken. Please choose another.';
+          feedback.className = 'p-3 rounded-xl text-xs font-medium border bg-red-950/60 border-red-800 text-red-300';
+          feedback.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const oldUsername = currentUser;
+      const password = users[oldUsername];
+      delete users[oldUsername];
+      users[newUsername] = password;
+      saveUsers(users);
+
+      const accId = ensureAccountId(oldUsername);
+      const ids = getAccountIds();
+      delete ids[oldUsername];
+      ids[newUsername] = accId;
+      saveAccountIds(ids);
+
+      const joinDates = getJoinDates();
+      if (joinDates[oldUsername]) {
+        joinDates[newUsername] = joinDates[oldUsername];
+        delete joinDates[oldUsername];
+        saveJoinDates(joinDates);
+      }
+
+      const badges = getBadges();
+      if (badges[oldUsername]) {
+        badges[newUsername] = badges[oldUsername];
+        delete badges[oldUsername];
+        saveBadges(badges);
+      }
+
+      const modRecords = getModerationRecords();
+      if (modRecords[oldUsername]) {
+        modRecords[newUsername] = modRecords[oldUsername];
+        delete modRecords[oldUsername];
+        saveModerationRecords(modRecords);
+      }
+
+      const reqs = getDeletionRequests();
+      if (reqs[oldUsername]) {
+        reqs[newUsername] = reqs[oldUsername];
+        delete reqs[oldUsername];
+        saveDeletionRequests(reqs);
+      }
+
+      currentUser = newUsername;
+
+      const sidebarUsername = document.getElementById('sidebar-username');
+      const sidebarAvatar = document.getElementById('sidebar-avatar-initial');
+      const sidebarBadges = document.getElementById('sidebar-badges');
+      if (sidebarUsername) sidebarUsername.textContent = newUsername;
+      if (sidebarAvatar) sidebarAvatar.textContent = newUsername.charAt(0).toUpperCase();
+      if (sidebarBadges) sidebarBadges.innerHTML = renderUserBadgesHtml(newUsername);
+
+      if (newUsernameInput) newUsernameInput.value = '';
+      if (confirmPwdInput) confirmPwdInput.value = '';
+
+      if (feedback) {
+        feedback.textContent = `Uesrname updated to "${newUsername}"!`;
+        feedback.className = 'p-3 rounded-xl text-xs font-medium border bg-emerald-950/60 border-emerald-800 text-emerald-300';
+        feedback.classList.remove('hidden');
+      }
+    }
+
     function handleChangeAccountPassword(event) {
       event.preventDefault();
       if (!currentUser) return;
